@@ -1,0 +1,12 @@
+bin/
+obj/
+publish/
+node_modules/
+dist/
+.angular/
+wwwroot/
+
+# Visual Studio / Rider
+.vs/
+*.user
+.idea/

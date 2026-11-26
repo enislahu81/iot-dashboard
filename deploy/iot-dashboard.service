@@ -1,0 +1,17 @@
+[Unit]
+Description=IoT Dashboard (ASP.NET Core)
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+User=pi
+Group=gpio
+WorkingDirectory=/home/pi/iot-dashboard
+ExecStart=/home/pi/iot-dashboard/IotDashboard.Api
+Restart=always
+RestartSec=5
+Environment=ASPNETCORE_ENVIRONMENT=Production
+Environment=DOTNET_PRINT_TELEMETRY_MESSAGE=false
+
+[Install]
+WantedBy=multi-user.target

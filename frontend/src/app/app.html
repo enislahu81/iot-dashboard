@@ -1,0 +1,48 @@
+<header>
+  <h1>Pi IoT Dashboard</h1>
+  <span class="status" [class.online]="telemetry.connected()">
+    {{ telemetry.connected() ? 'Live' : 'Offline' }}
+  </span>
+</header>
+
+@if (error()) {
+  <p class="error">{{ error() }}</p>
+}
+
+<main>
+  <section class="card">
+    <h2>Temperature</h2>
+    <p class="value">{{ (latest()?.temperatureC | number: '1.1-1') ?? '–' }} °C</p>
+    <app-sparkline class="temp" [values]="temps()" />
+  </section>
+
+  <section class="card">
+    <h2>Humidity</h2>
+    <p class="value">{{ (latest()?.humidityPercent | number: '1.0-0') ?? '–' }} %</p>
+    <app-sparkline class="hum" [values]="humidity()" />
+  </section>
+
+  <section class="card">
+    <h2>Light</h2>
+    <p class="value">{{ (latest()?.lightPercent | number: '1.0-0') ?? '–' }} %</p>
+    <app-sparkline class="light" [values]="light()" />
+  </section>
+
+  <section class="card">
+    <h2>Motion</h2>
+    <p class="value" [class.alert]="latest()?.motion">
+      {{ latest()?.motion ? 'Detected' : 'None' }}
+    </p>
+    <small>Last seen: {{ lastMotion() ? (lastMotion() | date: 'HH:mm:ss') : 'not in last 10 min' }}</small>
+  </section>
+
+  <section class="card controls">
+    <h2>Controls</h2>
+    <button [class.on]="telemetry.devices().led" [disabled]="busy() === 'led'" (click)="toggle('led')">
+      LED: {{ telemetry.devices().led ? 'ON' : 'OFF' }}
+    </button>
+    <button [class.on]="telemetry.devices().relay" [disabled]="busy() === 'relay'" (click)="toggle('relay')">
+      Relay: {{ telemetry.devices().relay ? 'ON' : 'OFF' }}
+    </button>
+  </section>
+</main>
